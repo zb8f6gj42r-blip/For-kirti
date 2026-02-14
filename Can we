@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can We Talk Again?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ffe6f0,#ff8fb1);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:#333;
+position:relative;
+}
+
+.container{
+z-index:2;
+padding:25px;
+max-width:480px;
+}
+
+.bear{
+font-size:60px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:40px;
+margin:15px 0;
+}
+
+.subtitle{
+font-style:italic;
+opacity:0.85;
+margin-bottom:15px;
+}
+
+.message{
+line-height:1.6;
+font-size:15px;
+margin-top:10px;
+}
+
+.button-row{
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+#yesBtn{
+padding:14px 40px;
+font-size:17px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:linear-gradient(45deg,#ff2e63,#ff5e78);
+color:white;
+box-shadow:0 0 15px rgba(255,0,0,0.5);
+transition:0.3s;
+}
+
+#yesBtn:hover{
+transform:scale(1.05);
+box-shadow:0 0 25px rgba(255,0,0,0.8);
+}
+
+#noBtn{
+padding:10px 25px;
+font-size:15px;
+border-radius:50px;
+cursor:pointer;
+border:2px solid #ff2e63;
+background:white;
+color:#ff2e63;
+position:relative;
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+bottom:-30px;
+opacity:0;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:0;}
+20%{opacity:0.7;}
+80%{opacity:0.7;}
+100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Celebration */
+.celebration{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#ffe6f0,#ff8fb1);
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+.celebration h2{
+font-family:'Dancing Script',cursive;
+font-size:55px;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+.spin{
+font-size:45px;
+margin:15px 0;
+animation:spin 4s linear infinite;
+}
+
+@keyframes spin{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+.confetti{
+position:fixed;
+width:8px;
+height:8px;
+top:-10px;
+animation:confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall{
+to{transform:translateY(110vh) rotate(720deg);}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container" id="mainContent">
+<div class="bear">🧸</div>
+
+<h1>Can we be friends again, Kirti?</h1>
+
+<div class="subtitle">I know we stopped talking.</div>
+
+<div class="message">
+I just wanted to say… I miss our conversations.<br>
+Nothing complicated. No expectations.<br><br>
+If you're comfortable, maybe we can just talk again — as friends.
+</div>
+
+<div class="button-row">
+<button id="yesBtn">Yes ❤️</button>
+<button id="noBtn">No</button>
+</div>
+
+<div class="message" style="margin-top:20px;">
+Either way, I respect your choice.
+</div>
+</div>
+
+<div class="celebration" id="celebration">
+<h2>That means a lot 🤍</h2>
+<div class="spin">✨</div>
+<p>Let’s keep it simple.</p>
+</div>
+
+<script>
+
+// Floating Hearts
+let hearts=[];
+for(let i=0;i<15;i++){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="🤍";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(16+Math.random()*30)+"px";
+heart.style.animationDuration=(5+Math.random()*4)+"s";
+heart.style.animationDelay=Math.random()*6+"s";
+document.body.appendChild(heart);
+hearts.push(heart);
+}
+
+// Runaway No Button with 3 Click Limit
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+const messages=[
+"Maybe?",
+"Think once more 🙂",
+"Are you sure?"
+];
+
+let clickCount=0;
+
+function moveButton(){
+
+clickCount++;
+
+if(clickCount>=4){
+noBtn.style.display="none";
+return;
+}
+
+const yesRect=yesBtn.getBoundingClientRect();
+const btnWidth=noBtn.offsetWidth;
+const btnHeight=noBtn.offsetHeight;
+
+let x,y;
+
+do{
+x=Math.random()*(window.innerWidth-btnWidth);
+y=Math.random()*(window.innerHeight-btnHeight);
+}while(
+x<yesRect.right &&
+x+btnWidth>yesRect.left &&
+y<yesRect.bottom &&
+y+btnHeight>yesRect.top
+);
+
+noBtn.style.position="fixed";
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+noBtn.innerText=messages[clickCount-1];
+}
+
+noBtn.addEventListener("click",moveButton);
+noBtn.addEventListener("touchstart",moveButton);
+
+// Yes Celebration
+yesBtn.addEventListener("click",()=>{
+document.getElementById("mainContent").style.display="none";
+hearts.forEach(h=>h.remove());
+
+document.getElementById("celebration").style.display="flex";
+
+for(let i=0;i<120;i++){
+let conf=document.createElement("div");
+conf.classList.add("confetti");
+conf.style.left=Math.random()*100+"vw";
+conf.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+conf.style.animationDuration=(2+Math.random()*2)+"s";
+document.body.appendChild(conf);
+}
+});
+
+</script>
+
+</body>
+</html>
